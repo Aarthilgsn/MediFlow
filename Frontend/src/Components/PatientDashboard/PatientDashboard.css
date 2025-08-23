@@ -1,0 +1,1000 @@
+﻿/* ===== MEDIFLOW HMS - PATIENT DASHBOARD STYLES ===== */
+
+/* Google Fonts Import - Consistent with MainPage */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/* Font Awesome Icons */
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css');
+
+/* ===== HOSPITAL MANAGEMENT SYSTEM VARIABLES ===== */
+:root {
+    /* Hospital Primary Colors */
+    --hospital-primary: #0F828C;
+    --hospital-secondary: #78B9B5;
+    --hospital-accent: #2E8B57;
+    --hospital-emergency: #DC3545;
+    --hospital-warning: #FFC107;
+    --hospital-success: #28A745;
+
+    /* Medical Interface Colors */
+    --medical-blue: #4A90E2;
+    --medical-green: #7ED321;
+    --medical-orange: #F5A623;
+    --medical-red: #D0021B;
+    --medical-purple: #9013FE;
+
+    /* Hospital Background */
+    --hospital-bg: #F8FAFB;
+    --hospital-card-bg: #FFFFFF;
+    --hospital-header-bg: #FFFFFF;
+    --hospital-sidebar-bg: #F5F7FA;
+
+    /* Text Colors */
+    --hospital-text-primary: #1A202C;
+    --hospital-text-secondary: #4A5568;
+    --hospital-text-muted: #718096;
+    --hospital-text-light: #A0AEC0;
+
+    /* Borders & Shadows */
+    --hospital-border: #E2E8F0;
+    --hospital-border-light: #F7FAFC;
+    --hospital-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+    --hospital-shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+    --hospital-shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+    --hospital-shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.1);
+
+    /* Medical Status Colors */
+    --status-critical: #FF4757;
+    --status-warning: #FFA502;
+    --status-stable: #2ED573;
+    --status-monitoring: #3742FA;
+
+    /* Transitions */
+    --hospital-transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --hospital-transition-slow: all 0.3s ease-in-out;
+
+    /* Legacy Support - Keep existing variables for compatibility */
+    --primary-color: #0F828C;
+    --primary-light: #78B9B5;
+    --primary-dark: #065084;
+    --primary-gradient: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+    --white: #ffffff;
+    --light: #f8f9fa;
+    --shadow-sm: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.08);
+    --shadow-md: 0 0.5rem 1rem rgba(0, 0, 0, 0.12);
+    --shadow-lg: 0 1rem 2rem rgba(0, 0, 0, 0.15);
+    --shadow-xl: 0 2rem 4rem rgba(0, 0, 0, 0.2);
+    --border-radius-lg: 0.75rem;
+    --transition: all 0.3s ease;
+}
+
+/* ===== GLOBAL HOSPITAL STYLES ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.5;
+    color: var(--hospital-text-primary);
+    background-color: var(--hospital-bg);
+    font-size: 14px;
+}
+
+/* ===== HOSPITAL DASHBOARD BACKGROUND ===== */
+.hospital-dashboard-bg {
+    background: var(--hospital-bg);
+    min-height: 100vh;
+    position: relative;
+}
+
+.hospital-dashboard-bg::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background:
+        radial-gradient(circle at 20% 80%, rgba(15, 130, 140, 0.03) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(120, 185, 181, 0.03) 0%, transparent 50%),
+        linear-gradient(135deg, rgba(15, 130, 140, 0.01) 0%, rgba(120, 185, 181, 0.01) 100%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* ===== HOSPITAL HEADER SECTION ===== */
+.hospital-header-section {
+    background: var(--hospital-header-bg);
+    border-bottom: 2px solid var(--hospital-border);
+    padding: 1.5rem 0;
+    box-shadow: var(--hospital-shadow-sm);
+    position: relative;
+}
+
+.hospital-header-section::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--hospital-primary) 0%, var(--hospital-secondary) 100%);
+}
+
+.hospital-header-content {
+    padding-left: 1rem;
+}
+
+.patient-info-badge {
+    display: inline-flex;
+    align-items: center;
+    background: linear-gradient(135deg, var(--hospital-primary), var(--hospital-secondary));
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+    box-shadow: var(--hospital-shadow-sm);
+}
+
+.hospital-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--hospital-text-primary);
+    margin-bottom: 0.25rem;
+    letter-spacing: -0.025em;
+}
+
+.hospital-subtitle {
+    color: var(--hospital-text-secondary);
+    font-size: 0.95rem;
+    font-weight: 400;
+    margin: 0;
+}
+
+.hospital-status-panel {
+    text-align: right;
+    padding-right: 1rem;
+}
+
+.status-item {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--hospital-text-secondary);
+}
+
+.status-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 0.5rem;
+    animation: pulse 2s infinite;
+}
+
+.status-indicator.online {
+    background: var(--hospital-success);
+    box-shadow: 0 0 0 3px rgba(40, 167, 69, 0.2);
+}
+
+.current-time {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--hospital-text-muted);
+    background: var(--hospital-bg);
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    border: 1px solid var(--hospital-border);
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* ===== PATIENT PROFILE STYLES ===== */
+.patient-profile-info {
+    margin-top: 0.5rem;
+}
+
+.patient-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 0.75rem;
+}
+
+.patient-detail-item {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--hospital-text-secondary);
+    padding: 0.4rem 0.8rem;
+    border-radius: 15px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.patient-detail-item i {
+    color: var(--hospital-primary);
+    margin-right: 0.25rem;
+}
+
+/* ===== DASHBOARD CARD STYLES ===== */
+.patient-dashboard-card {
+    border-radius: var(--border-radius-lg);
+    transition: var(--transition);
+    background: var(--white);
+    overflow: hidden;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+}
+
+.patient-dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-xl);
+}
+
+/* Dashboard Icon */
+.dashboard-icon-wrapper {
+    width: 100px;
+    height: 100px;
+    background: var(--primary-gradient);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    box-shadow: var(--shadow-md);
+    transition: var(--transition);
+}
+
+.dashboard-icon-wrapper:hover {
+    transform: scale(1.05) rotate(5deg);
+}
+
+.dashboard-icon {
+    font-size: 2.5rem;
+    color: var(--white);
+}
+
+/* Welcome Divider */
+.welcome-divider {
+    width: 80px;
+    height: 4px;
+    background: var(--primary-gradient);
+    border-radius: 2px;
+    margin-top: 1rem;
+}
+
+/* ===== HOSPITAL MAIN CONTENT ===== */
+.hospital-main-content {
+    padding: 2rem 0;
+    background: var(--hospital-bg);
+}
+
+/* ===== HOSPITAL STATS BAR ===== */
+.hospital-stats-bar {
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: var(--hospital-card-bg);
+    border: 1px solid var(--hospital-border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    transition: var(--hospital-transition);
+    box-shadow: var(--hospital-shadow-sm);
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(180deg, var(--hospital-primary), var(--hospital-secondary));
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--hospital-shadow-md);
+    border-color: var(--hospital-primary);
+}
+
+.stat-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1rem;
+    font-size: 1.5rem;
+    color: white;
+}
+
+.stat-icon.appointments {
+    background: linear-gradient(135deg, var(--medical-blue), #6BB6FF);
+}
+
+.stat-icon.prescriptions {
+    background: linear-gradient(135deg, var(--medical-green), #50E3C2);
+}
+
+.stat-icon.notifications {
+    background: linear-gradient(135deg, var(--medical-orange), #FFD93D);
+}
+
+.stat-icon.health-status {
+    background: linear-gradient(135deg, var(--medical-red), #FF6B9D);
+}
+
+.stat-content {
+    flex: 1;
+}
+
+.stat-number {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--hospital-text-primary);
+    line-height: 1;
+    margin-bottom: 0.25rem;
+}
+
+.stat-label {
+    font-size: 0.875rem;
+    color: var(--hospital-text-secondary);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* ===== HOSPITAL MODULES GRID ===== */
+.hospital-modules-grid {
+    margin-bottom: 2rem;
+}
+
+.hospital-module {
+    background: var(--hospital-card-bg);
+    border: 1px solid var(--hospital-border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: var(--hospital-transition);
+    box-shadow: var(--hospital-shadow-sm);
+    height: 100%;
+}
+
+.hospital-module:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--hospital-shadow-lg);
+    border-color: var(--hospital-primary);
+}
+
+.module-header {
+    background: linear-gradient(135deg, var(--hospital-bg), #FFFFFF);
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--hospital-border);
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.module-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--hospital-primary), var(--hospital-secondary));
+}
+
+.module-icon {
+    width: 45px;
+    height: 45px;
+    background: linear-gradient(135deg, var(--hospital-primary), var(--hospital-secondary));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1rem;
+    color: white;
+    font-size: 1.25rem;
+    box-shadow: var(--hospital-shadow-sm);
+    transition: var(--hospital-transition);
+}
+
+.hospital-module:hover .module-icon {
+    transform: scale(1.05);
+    box-shadow: var(--hospital-shadow-md);
+}
+
+/* Specific module icon colors */
+.medical-services .module-icon {
+    background: linear-gradient(135deg, var(--medical-blue), #6BB6FF);
+}
+
+.medical-records .module-icon {
+    background: linear-gradient(135deg, var(--medical-green), #50E3C2);
+}
+
+.communication-hub .module-icon {
+    background: linear-gradient(135deg, var(--medical-purple), #B347D9);
+}
+
+.module-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--hospital-text-primary);
+    margin: 0;
+    flex: 1;
+}
+
+.module-status {
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.module-status.active {
+    background: rgba(40, 167, 69, 0.1);
+    color: var(--hospital-success);
+    border: 1px solid rgba(40, 167, 69, 0.2);
+}
+
+.module-status.secure {
+    background: rgba(74, 144, 226, 0.1);
+    color: var(--medical-blue);
+    border: 1px solid rgba(74, 144, 226, 0.2);
+}
+
+.module-status.online {
+    background: rgba(126, 211, 33, 0.1);
+    color: var(--medical-green);
+    border: 1px solid rgba(126, 211, 33, 0.2);
+}
+
+/* ===== HOSPITAL SERVICE ITEMS ===== */
+.module-content {
+    padding: 0;
+}
+
+.hospital-service-item {
+    display: flex;
+    align-items: center;
+    padding: 1.25rem 1.5rem;
+    text-decoration: none;
+    color: var(--hospital-text-primary);
+    border-bottom: 1px solid var(--hospital-border-light);
+    transition: var(--hospital-transition);
+    position: relative;
+    background: var(--hospital-card-bg);
+}
+
+.hospital-service-item:last-child {
+    border-bottom: none;
+}
+
+.hospital-service-item:hover {
+    background: linear-gradient(135deg, rgba(15, 130, 140, 0.02), rgba(120, 185, 181, 0.02));
+    color: var(--hospital-text-primary);
+    text-decoration: none;
+    transform: translateX(4px);
+}
+
+.hospital-service-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, var(--hospital-primary), var(--hospital-secondary));
+    transform: scaleY(0);
+    transition: var(--hospital-transition);
+}
+
+.hospital-service-item:hover::before {
+    transform: scaleY(1);
+}
+
+.service-icon {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, var(--hospital-primary), var(--hospital-secondary));
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1rem;
+    color: white;
+    font-size: 1.1rem;
+    transition: var(--hospital-transition);
+    box-shadow: var(--hospital-shadow-sm);
+}
+
+.hospital-service-item:hover .service-icon {
+    transform: scale(1.1) rotate(-5deg);
+    box-shadow: var(--hospital-shadow-md);
+}
+
+.service-content {
+    flex: 1;
+}
+
+.service-content h5 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--hospital-text-primary);
+    margin: 0 0 0.25rem 0;
+    line-height: 1.3;
+}
+
+.service-content p {
+    font-size: 0.875rem;
+    color: var(--hospital-text-secondary);
+    margin: 0;
+    line-height: 1.4;
+}
+
+.service-arrow {
+    color: var(--hospital-text-light);
+    font-size: 0.875rem;
+    transition: var(--hospital-transition);
+}
+
+.hospital-service-item:hover .service-arrow {
+    color: var(--hospital-primary);
+    transform: translateX(4px);
+}
+
+/* ===== HOSPITAL FOOTER INFO ===== */
+.hospital-footer-info {
+    background: var(--hospital-card-bg);
+    border: 1px solid var(--hospital-border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: var(--hospital-shadow-sm);
+}
+
+.hospital-info-panel h5 {
+    color: var(--hospital-text-primary);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.hospital-info-panel p {
+    color: var(--hospital-text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.emergency-contact {
+    text-align: right;
+}
+
+.emergency-badge {
+    display: inline-flex;
+    align-items: center;
+    background: linear-gradient(135deg, var(--hospital-emergency), #FF6B9D);
+    color: white;
+    padding: 0.75rem 1.25rem;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    box-shadow: var(--hospital-shadow-md);
+    animation: emergencyPulse 3s infinite;
+}
+
+@keyframes emergencyPulse {
+    0%, 100% {
+        box-shadow: var(--hospital-shadow-md);
+        transform: scale(1);
+    }
+    50% {
+        box-shadow: 0 0 20px rgba(220, 53, 69, 0.4);
+        transform: scale(1.02);
+    }
+}
+
+/* ===== PRESCRIPTION INBOX CARD SPECIAL STYLING ===== */
+.prescription-inbox-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.prescription-inbox-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--primary-gradient);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.prescription-inbox-card:hover::before {
+    transform: scaleX(1);
+}
+
+.prescription-inbox-card .dashboard-card-icon {
+    background: linear-gradient(135deg, #0F828C 0%, #78B9B5 100%);
+}
+
+.prescription-inbox-card:hover .dashboard-card-icon {
+    background: linear-gradient(135deg, #0d6b75 0%, #6ba8a4 100%);
+    box-shadow: 0 8px 25px rgba(15, 130, 140, 0.4);
+}
+
+/* ===== NOTIFICATION CENTER CARD SPECIAL STYLING ===== */
+.notification-center-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.notification-center-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(135deg, #ffc107 0%, #fd7e14 100%);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.notification-center-card:hover::before {
+    transform: scaleX(1);
+}
+
+.notification-center-card .dashboard-card-icon {
+    background: linear-gradient(135deg, #ffc107 0%, #fd7e14 100%);
+}
+
+.notification-center-card:hover .dashboard-card-icon {
+    background: linear-gradient(135deg, #e0a800 0%, #dc6502 100%);
+    box-shadow: 0 8px 25px rgba(255, 193, 7, 0.4);
+}
+
+/* ===== FEEDBACK CENTER CARD SPECIAL STYLING ===== */
+.feedback-center-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.feedback-center-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(135deg, #17a2b8 0%, #20c997 100%);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.feedback-center-card:hover::before {
+    transform: scaleX(1);
+}
+
+.feedback-center-card .dashboard-card-icon {
+    background: linear-gradient(135deg, #17a2b8 0%, #20c997 100%);
+}
+
+.feedback-center-card:hover .dashboard-card-icon {
+    background: linear-gradient(135deg, #138496 0%, #1e7e34 100%);
+    box-shadow: 0 8px 25px rgba(23, 162, 184, 0.4);
+}
+
+/* ===== COMING SOON CARD STYLING ===== */
+.coming-soon-card {
+    position: relative;
+    overflow: hidden;
+    opacity: 0.8;
+    cursor: not-allowed;
+}
+
+.coming-soon-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(135deg, #6c757d 0%, #adb5bd 100%);
+    transform: scaleX(1);
+}
+
+.coming-soon-card .dashboard-card-icon {
+    background: linear-gradient(135deg, #6c757d 0%, #adb5bd 100%);
+}
+
+.coming-soon-card .badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    font-size: 0.75rem;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.patient-dashboard-card {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.dashboard-card {
+    animation: slideInLeft 0.6s ease-out;
+}
+
+.dashboard-card:nth-child(1) { animation-delay: 0.1s; }
+.dashboard-card:nth-child(2) { animation-delay: 0.2s; }
+.dashboard-card:nth-child(3) { animation-delay: 0.3s; }
+
+/* ===== HOSPITAL RESPONSIVE DESIGN ===== */
+
+/* Large Tablets and Small Desktops */
+@media (max-width: 992px) {
+    .hospital-title {
+        font-size: 1.5rem;
+    }
+
+    .hospital-subtitle {
+        font-size: 0.9rem;
+    }
+
+    .hospital-status-panel {
+        text-align: left;
+        margin-top: 1rem;
+    }
+
+    .stat-card {
+        margin-bottom: 1rem;
+    }
+
+    .hospital-module {
+        margin-bottom: 1.5rem;
+    }
+
+    .stat-number {
+        font-size: 1.5rem;
+    }
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+    .hospital-header-section {
+        padding: 1rem 0;
+    }
+
+    .hospital-title {
+        font-size: 1.25rem;
+    }
+
+    .hospital-subtitle {
+        font-size: 0.85rem;
+    }
+
+    .patient-info-badge {
+        font-size: 0.8rem;
+        padding: 0.4rem 0.8rem;
+    }
+
+    .hospital-main-content {
+        padding: 1rem 0;
+    }
+
+    .stat-card {
+        padding: 1rem;
+        text-align: center;
+        flex-direction: column;
+    }
+
+    .stat-icon {
+        margin-right: 0;
+        margin-bottom: 0.5rem;
+    }
+
+    .stat-number {
+        font-size: 1.5rem;
+    }
+
+    .module-header {
+        padding: 1rem;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .module-icon {
+        margin-right: 0;
+        margin-bottom: 0.75rem;
+    }
+
+    .module-status {
+        margin-top: 0.5rem;
+    }
+
+    .hospital-service-item {
+        padding: 1rem;
+    }
+
+    .service-icon {
+        width: 35px;
+        height: 35px;
+        font-size: 1rem;
+    }
+
+    .service-content h5 {
+        font-size: 0.9rem;
+    }
+
+    .service-content p {
+        font-size: 0.8rem;
+    }
+
+    .hospital-footer-info {
+        padding: 1rem;
+        text-align: center;
+    }
+
+    .emergency-contact {
+        text-align: center;
+        margin-top: 1rem;
+    }
+}
+
+/* Mobile Devices */
+@media (max-width: 576px) {
+    .hospital-header-content,
+    .hospital-status-panel {
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+    }
+
+    .hospital-title {
+        font-size: 1.1rem;
+    }
+
+    .stat-card {
+        padding: 0.75rem;
+    }
+
+    .stat-number {
+        font-size: 1.25rem;
+    }
+
+    .stat-label {
+        font-size: 0.8rem;
+    }
+
+    .module-header {
+        padding: 0.75rem;
+    }
+
+    .module-title {
+        font-size: 1rem;
+    }
+
+    .hospital-service-item {
+        padding: 0.75rem;
+    }
+
+    .service-icon {
+        width: 30px;
+        height: 30px;
+        font-size: 0.9rem;
+    }
+
+    .emergency-badge {
+        padding: 0.5rem 1rem;
+        font-size: 0.8rem;
+    }
+}
+
+/* Extra Small Devices */
+@media (max-width: 375px) {
+    .hospital-title {
+        font-size: 1rem;
+    }
+
+    .patient-info-badge {
+        font-size: 0.75rem;
+        padding: 0.3rem 0.6rem;
+    }
+
+    .stat-card {
+        padding: 0.5rem;
+    }
+
+    .stat-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1.25rem;
+    }
+
+    .module-header {
+        padding: 0.5rem;
+    }
+
+    .hospital-service-item {
+        padding: 0.5rem;
+    }
+
+    .service-content h5 {
+        font-size: 0.85rem;
+    }
+
+    .service-content p {
+        font-size: 0.75rem;
+    }
+}
+
+/* ===== UTILITY CLASSES ===== */
+.text-shadow {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--light);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-gradient);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-color) 100%);
+}

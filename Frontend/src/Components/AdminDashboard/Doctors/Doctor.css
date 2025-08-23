@@ -1,0 +1,501 @@
+﻿/* ===== MEDIFLOW HMS - ADMIN DOCTORS MANAGEMENT STYLES ===== */
+
+/* Google Fonts Import - Consistent with MainPage */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/* Font Awesome Icons */
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css');
+
+/* ===== CSS CUSTOM PROPERTIES - Aligned with MainPage ===== */
+:root {
+    /* Primary Brand Colors */
+    --primary-color: #0F828C;
+    --primary-light: #78B9B5;
+    --primary-dark: #065084;
+    --primary-gradient: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+
+    /* Secondary Colors */
+    --success-color: #28a745;
+    --info-color: #17a2b8;
+    --warning-color: #ffc107;
+    --danger-color: #dc3545;
+    --secondary-color: #6c757d;
+
+    /* Neutral Colors */
+    --white: #ffffff;
+    --light: #f8f9fa;
+    --light-gray: #e9ecef;
+    --gray: #6c757d;
+    --dark-gray: #495057;
+    --dark: #343a40;
+
+    /* Shadows */
+    --shadow-sm: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.08);
+    --shadow-md: 0 0.5rem 1rem rgba(0, 0, 0, 0.12);
+    --shadow-lg: 0 1rem 2rem rgba(0, 0, 0, 0.15);
+    --shadow-xl: 0 2rem 4rem rgba(0, 0, 0, 0.2);
+
+    /* Border Radius */
+    --border-radius: 0.5rem;
+    --border-radius-lg: 0.75rem;
+    --border-radius-pill: 50rem;
+
+    /* Transitions */
+    --transition: all 0.3s ease;
+    --transition-fast: all 0.15s ease;
+}
+
+/* ===== GLOBAL STYLES ===== */
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: var(--dark);
+}
+
+/* ===== MAIN CONTAINER STYLES ===== */
+.doctors-main-section {
+    padding-top: 120px !important; /* Account for fixed navbar */
+    padding-bottom: 2rem !important;
+}
+
+/* ===== BACKGROUND PATTERN ===== */
+.bg-light {
+    background: linear-gradient(135deg, var(--light) 0%, var(--light-gray) 50%, var(--light) 100%) !important;
+    position: relative;
+}
+
+.bg-light::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image:
+        radial-gradient(circle at 20% 50%, rgba(15, 130, 140, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(120, 185, 181, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 40% 80%, rgba(6, 80, 132, 0.05) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+/* ===== HEADER STYLES ===== */
+.doctors-header-icon {
+    width: 100px;
+    height: 100px;
+    background: var(--primary-gradient);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    box-shadow: var(--shadow-md);
+    transition: var(--transition);
+}
+
+.doctors-header-icon:hover {
+    transform: scale(1.05) rotate(5deg);
+}
+
+.doctors-header-icon i {
+    font-size: 2.5rem;
+    color: var(--white);
+}
+
+.header-divider {
+    width: 80px;
+    height: 4px;
+    background: var(--primary-gradient);
+    border-radius: 2px;
+    margin-top: 1rem;
+}
+
+/* ===== SEARCH CARD STYLES ===== */
+.search-card {
+    border-radius: var(--border-radius-lg);
+    transition: var(--transition);
+    background: var(--white);
+    overflow: hidden;
+}
+
+.search-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.form-label {
+    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+    color: var(--dark-gray);
+}
+
+.form-label i {
+    width: 20px;
+    text-align: center;
+}
+
+.form-control {
+    border-radius: var(--border-radius);
+    padding: 0.875rem 1rem;
+    font-size: 1rem;
+    transition: var(--transition);
+    background-color: var(--light);
+    border: 2px solid transparent;
+}
+
+.form-control:focus {
+    background-color: var(--white);
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 0.2rem rgba(120, 185, 181, 0.25);
+    transform: translateY(-2px);
+}
+
+.form-control::placeholder {
+    color: var(--gray);
+    font-size: 0.95rem;
+}
+
+/* Add Doctor Button */
+.add-doctor-btn {
+    background: var(--primary-gradient);
+    border: none;
+    font-weight: 600;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.add-doctor-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: var(--transition);
+}
+
+.add-doctor-btn:hover::before {
+    left: 100%;
+}
+
+.add-doctor-btn:hover {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-color) 100%);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* ===== DOCTOR CARD STYLES ===== */
+.doctor-card {
+    border-radius: var(--border-radius-lg);
+    transition: var(--transition);
+    background: var(--white);
+    overflow: hidden;
+    position: relative;
+}
+
+.doctor-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(15, 130, 140, 0.1), transparent);
+    transition: var(--transition);
+}
+
+.doctor-card:hover::before {
+    left: 100%;
+}
+
+.doctor-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-xl);
+}
+
+/* Doctor Avatar */
+.doctor-avatar {
+    width: 80px;
+    height: 80px;
+    background: var(--primary-gradient);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+.doctor-card:hover .doctor-avatar {
+    transform: scale(1.1) rotate(-5deg);
+}
+
+.doctor-avatar i {
+    font-size: 2rem;
+    color: var(--white);
+}
+
+/* Doctor Details */
+.detail-item {
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.detail-item i {
+    width: 20px;
+    text-align: center;
+}
+
+/* Action Buttons */
+.update-btn {
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.update-btn:hover {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--white);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+.delete-btn {
+    border: 2px solid var(--danger-color);
+    color: var(--danger-color);
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.delete-btn:hover {
+    background-color: var(--danger-color);
+    border-color: var(--danger-color);
+    color: var(--white);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+/* ===== NO DOCTORS FOUND STYLES ===== */
+.no-doctors-icon {
+    width: 80px;
+    height: 80px;
+    background: var(--light-gray);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+.no-doctors-icon i {
+    font-size: 2rem;
+    color: var(--gray);
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.search-card {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.doctor-card {
+    animation: slideInLeft 0.6s ease-out;
+}
+
+.doctor-card:nth-child(1) { animation-delay: 0.1s; }
+.doctor-card:nth-child(2) { animation-delay: 0.2s; }
+.doctor-card:nth-child(3) { animation-delay: 0.3s; }
+.doctor-card:nth-child(4) { animation-delay: 0.4s; }
+.doctor-card:nth-child(5) { animation-delay: 0.5s; }
+.doctor-card:nth-child(6) { animation-delay: 0.6s; }
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+/* Large Tablets and Small Desktops */
+@media (max-width: 992px) {
+    .doctors-main-section {
+        padding-top: 100px !important;
+    }
+
+    .doctors-header-icon {
+        width: 80px;
+        height: 80px;
+    }
+
+    .doctors-header-icon i {
+        font-size: 2rem;
+    }
+
+    .display-4 {
+        font-size: 2.5rem;
+    }
+
+    .doctor-avatar {
+        width: 70px;
+        height: 70px;
+    }
+
+    .doctor-avatar i {
+        font-size: 1.75rem;
+    }
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+    .doctors-main-section {
+        padding-top: 100px !important;
+    }
+
+    .doctors-header-icon {
+        width: 70px;
+        height: 70px;
+    }
+
+    .doctors-header-icon i {
+        font-size: 1.75rem;
+    }
+
+    .display-4 {
+        font-size: 2rem;
+    }
+
+    .search-card .card-body {
+        padding: 1.5rem !important;
+    }
+
+    .doctor-avatar {
+        width: 60px;
+        height: 60px;
+    }
+
+    .doctor-avatar i {
+        font-size: 1.5rem;
+    }
+
+    .doctor-card .card-body {
+        padding: 1.5rem !important;
+    }
+}
+
+/* Mobile Devices */
+@media (max-width: 576px) {
+    .doctors-main-section {
+        padding-top: 100px !important;
+    }
+
+    .doctors-header-icon {
+        width: 60px;
+        height: 60px;
+    }
+
+    .doctors-header-icon i {
+        font-size: 1.5rem;
+    }
+
+    .display-4 {
+        font-size: 1.75rem;
+    }
+
+    .search-card .card-body {
+        padding: 1rem !important;
+    }
+
+    .form-control {
+        padding: 0.75rem;
+        font-size: 0.95rem;
+    }
+
+    .add-doctor-btn {
+        padding: 0.75rem 1.5rem;
+        font-size: 0.95rem;
+    }
+
+    .doctor-avatar {
+        width: 50px;
+        height: 50px;
+    }
+
+    .doctor-avatar i {
+        font-size: 1.25rem;
+    }
+
+    .doctor-card .card-body {
+        padding: 1rem !important;
+    }
+
+    .detail-item {
+        font-size: 0.85rem;
+    }
+
+    .update-btn,
+    .delete-btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.85rem;
+    }
+}
+
+/* Extra Small Devices */
+@media (max-width: 375px) {
+    .display-4 {
+        font-size: 1.5rem;
+    }
+
+    .search-card .card-body {
+        padding: 0.75rem !important;
+    }
+
+    .doctor-card .card-body {
+        padding: 0.75rem !important;
+    }
+}
+
+/* ===== UTILITY CLASSES ===== */
+.text-shadow {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--light);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-gradient);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-color) 100%);
+}

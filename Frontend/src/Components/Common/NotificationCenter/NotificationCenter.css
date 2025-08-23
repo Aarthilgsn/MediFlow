@@ -1,0 +1,433 @@
+/**
+ * MediFlow HMS - Universal Notification Center Styles
+ * 
+ * Professional styling for notification center component
+ * Consistent with MediFlow brand colors and design patterns
+ */
+
+/* ===== NOTIFICATION CENTER CONTAINER ===== */
+.notification-center {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+/* ===== HEADER STYLES ===== */
+.notification-header-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(15, 130, 140, 0.3);
+}
+
+.notification-header-icon i {
+    font-size: 1.5rem;
+    color: white;
+}
+
+/* ===== LOADING STATE ===== */
+.notification-center-loading {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+/* ===== STATISTICS CARDS ===== */
+.notification-stat-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(15, 130, 140, 0.1);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.notification-stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(15, 130, 140, 0.15);
+}
+
+.stat-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.2rem;
+}
+
+.stat-icon.bg-primary {
+    background: linear-gradient(135deg, #0F828C 0%, #78B9B5 100%);
+}
+
+.stat-icon.bg-warning {
+    background: linear-gradient(135deg, #ffc107 0%, #fd7e14 100%);
+}
+
+.stat-icon.bg-info {
+    background: linear-gradient(135deg, #17a2b8 0%, #20c997 100%);
+}
+
+.stat-icon.bg-success {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+}
+
+.stat-content {
+    flex-grow: 1;
+}
+
+.stat-number {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    color: #2c3e50;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: #6c757d;
+    margin-bottom: 0;
+    font-weight: 500;
+}
+
+/* ===== FILTER CONTROLS ===== */
+.notification-filters {
+    background: rgba(15, 130, 140, 0.05);
+    border-radius: 10px;
+    padding: 1rem;
+}
+
+.btn-group .btn {
+    border-radius: 20px !important;
+    margin-right: 0.5rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-group .btn:hover {
+    transform: translateY(-1px);
+}
+
+.btn-outline-primary {
+    border-color: #0F828C;
+    color: #0F828C;
+}
+
+.btn-outline-primary:hover {
+    background-color: #0F828C;
+    border-color: #0F828C;
+    color: white;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #0F828C 0%, #78B9B5 100%);
+    border: none;
+    color: white;
+}
+
+/* ===== NOTIFICATION ITEMS ===== */
+.notifications-list {
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+.notifications-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.notifications-list::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+.notifications-list::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #0F828C 0%, #78B9B5 100%);
+    border-radius: 3px;
+}
+
+.notification-item {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(15, 130, 140, 0.1);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.notification-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(15, 130, 140, 0.15);
+}
+
+.notification-item.unread {
+    border-left: 4px solid #0F828C;
+    background: linear-gradient(135deg, rgba(15, 130, 140, 0.02) 0%, rgba(120, 185, 181, 0.01) 100%);
+}
+
+.notification-item.unread::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(135deg, #0F828C 0%, #78B9B5 100%);
+}
+
+.notification-item-icon {
+    width: 45px;
+    height: 45px;
+    background: linear-gradient(135deg, #0F828C 0%, #78B9B5 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.1rem;
+    box-shadow: 0 3px 10px rgba(15, 130, 140, 0.3);
+}
+
+.notification-title {
+    color: #2c3e50;
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+.notification-message {
+    color: #5a6c7d;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+.notification-actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.notification-actions .btn {
+    border-radius: 20px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.notification-actions .btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* ===== UNREAD INDICATOR ===== */
+.unread-indicator {
+    width: 8px;
+    height: 8px;
+    background: #0F828C;
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 0 2px rgba(15, 130, 140, 0.3);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(15, 130, 140, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(15, 130, 140, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(15, 130, 140, 0);
+    }
+}
+
+/* ===== NO NOTIFICATIONS STATE ===== */
+.no-notifications {
+    background: white;
+    border-radius: 15px;
+    padding: 3rem 2rem;
+    text-align: center;
+    border: 2px dashed rgba(15, 130, 140, 0.2);
+}
+
+.no-notifications-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, rgba(15, 130, 140, 0.1) 0%, rgba(120, 185, 181, 0.05) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+}
+
+.no-notifications-icon i {
+    font-size: 2.5rem;
+    color: #0F828C;
+    opacity: 0.6;
+}
+
+/* ===== ALERT STYLES ===== */
+.alert {
+    border-radius: 12px;
+    border: none;
+    padding: 1rem 1.5rem;
+}
+
+.alert .fas {
+    margin-right: 0.75rem;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+    .notification-center {
+        padding: 1.5rem;
+        margin-bottom: 1rem;
+    }
+    
+    .notification-header-icon {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .notification-header-icon i {
+        font-size: 1.2rem;
+    }
+    
+    .notification-stat-card {
+        padding: 1rem;
+        flex-direction: column;
+        text-align: center;
+        gap: 0.5rem;
+    }
+    
+    .stat-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+    
+    .stat-number {
+        font-size: 1.5rem;
+    }
+    
+    .notification-item {
+        padding: 1rem;
+    }
+    
+    .notification-item-icon {
+        width: 35px;
+        height: 35px;
+        font-size: 0.9rem;
+    }
+    
+    .notification-title {
+        font-size: 1rem;
+    }
+    
+    .notification-message {
+        font-size: 0.9rem;
+    }
+    
+    .notification-actions {
+        flex-direction: column;
+    }
+    
+    .notification-actions .btn {
+        width: 100%;
+    }
+    
+    .btn-group {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .btn-group .btn {
+        margin-right: 0;
+        margin-bottom: 0.5rem;
+        border-radius: 20px !important;
+    }
+}
+
+/* ===== ANIMATION FOR NEW NOTIFICATIONS ===== */
+@keyframes slideInFromTop {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.notification-item.new {
+    animation: slideInFromTop 0.5s ease-out;
+}
+
+/* ===== BADGE STYLES ===== */
+.badge {
+    border-radius: 15px;
+    font-weight: 500;
+    padding: 0.4rem 0.7rem;
+}
+
+.badge.bg-warning {
+    background: linear-gradient(135deg, #ffc107 0%, #fd7e14 100%) !important;
+    color: #212529 !important;
+}
+
+/* ===== BUTTON HOVER EFFECTS ===== */
+.btn:hover {
+    transform: translateY(-1px);
+    transition: all 0.3s ease;
+}
+
+.btn-sm:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* ===== PAGE HEADER STYLES ===== */
+.page-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #0F828C 0%, #78B9B5 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 25px rgba(15, 130, 140, 0.3);
+}
+
+.page-icon i {
+    font-size: 2.5rem;
+    color: white;
+}
+
+.text-gradient {
+    background: linear-gradient(135deg, #0F828C 0%, #78B9B5 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.page-divider {
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(135deg, #0F828C 0%, #78B9B5 100%);
+    border-radius: 2px;
+}

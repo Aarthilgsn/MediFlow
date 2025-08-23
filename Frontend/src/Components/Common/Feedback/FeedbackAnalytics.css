@@ -1,0 +1,398 @@
+/**
+ * MediFlow HMS - Feedback Analytics Styles
+ * 
+ * Professional styling for feedback analytics dashboard
+ * Consistent with MediFlow brand colors and design patterns
+ */
+
+/* ===== FEEDBACK ANALYTICS CONTAINER ===== */
+.feedback-analytics {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+/* ===== LOADING AND ERROR STATES ===== */
+.feedback-analytics-loading,
+.feedback-analytics-error {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+/* ===== HEADER STYLES ===== */
+.analytics-header {
+    border-bottom: 2px solid #e9ecef;
+    padding-bottom: 1rem;
+}
+
+.time-range-selector .form-select {
+    border-radius: 8px;
+    border: 1px solid #e9ecef;
+    min-width: 150px;
+}
+
+.time-range-selector .form-select:focus {
+    border-color: #6f42c1;
+    box-shadow: 0 0 0 0.2rem rgba(111, 66, 193, 0.25);
+}
+
+/* ===== METRIC CARDS ===== */
+.metric-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(111, 66, 193, 0.1);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    height: 100%;
+}
+
+.metric-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(111, 66, 193, 0.15);
+}
+
+.metric-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.metric-icon.bg-primary {
+    background: linear-gradient(135deg, #6f42c1 0%, #8e44ad 100%);
+}
+
+.metric-icon.bg-warning {
+    background: linear-gradient(135deg, #ffc107 0%, #fd7e14 100%);
+}
+
+.metric-icon.bg-success {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+}
+
+.metric-icon.bg-info {
+    background: linear-gradient(135deg, #17a2b8 0%, #20c997 100%);
+}
+
+.metric-content {
+    flex-grow: 1;
+}
+
+.metric-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    color: #2c3e50;
+    line-height: 1;
+}
+
+.metric-label {
+    font-size: 0.9rem;
+    color: #6c757d;
+    margin-bottom: 0;
+    font-weight: 500;
+}
+
+/* ===== ANALYTICS CARDS ===== */
+.analytics-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(111, 66, 193, 0.1);
+    height: 100%;
+}
+
+.analytics-card .card-title {
+    color: #2c3e50;
+    font-weight: 600;
+    border-bottom: 1px solid #e9ecef;
+    padding-bottom: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+/* ===== CATEGORY BREAKDOWN ===== */
+.category-breakdown {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.category-item {
+    padding: 0.75rem;
+    background: rgba(111, 66, 193, 0.02);
+    border-radius: 8px;
+    border-left: 3px solid #6f42c1;
+}
+
+.category-name {
+    font-weight: 500;
+    color: #2c3e50;
+    font-size: 0.9rem;
+}
+
+.category-count {
+    font-weight: 600;
+    color: #6f42c1;
+    font-size: 0.9rem;
+}
+
+.category-item .progress {
+    height: 6px;
+    background: rgba(111, 66, 193, 0.1);
+    border-radius: 3px;
+}
+
+.category-item .progress-bar {
+    background: linear-gradient(135deg, #6f42c1 0%, #8e44ad 100%);
+    border-radius: 3px;
+}
+
+/* ===== ROLE BREAKDOWN ===== */
+.role-breakdown {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.role-item {
+    padding: 0.75rem;
+    background: rgba(23, 162, 184, 0.02);
+    border-radius: 8px;
+    border-left: 3px solid #17a2b8;
+}
+
+.role-name {
+    font-weight: 500;
+    color: #2c3e50;
+    font-size: 0.9rem;
+}
+
+.role-count {
+    font-weight: 600;
+    color: #17a2b8;
+    font-size: 0.9rem;
+}
+
+.role-item .progress {
+    height: 6px;
+    background: rgba(23, 162, 184, 0.1);
+    border-radius: 3px;
+}
+
+.role-item .progress-bar {
+    background: linear-gradient(135deg, #17a2b8 0%, #20c997 100%);
+    border-radius: 3px;
+}
+
+/* ===== STATUS BREAKDOWN ===== */
+.status-breakdown {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.status-item {
+    padding: 0.75rem;
+    background: rgba(108, 117, 125, 0.02);
+    border-radius: 8px;
+    border-left: 3px solid #6c757d;
+}
+
+.status-name {
+    font-weight: 500;
+    color: #2c3e50;
+    font-size: 0.9rem;
+}
+
+.status-count {
+    font-weight: 600;
+    color: #6c757d;
+    font-size: 0.9rem;
+}
+
+.status-item .progress {
+    height: 6px;
+    background: rgba(108, 117, 125, 0.1);
+    border-radius: 3px;
+}
+
+.status-item .progress-bar {
+    border-radius: 3px;
+    transition: width 0.5s ease;
+}
+
+/* ===== PROGRESS BARS ===== */
+.progress {
+    height: 8px;
+    background: #e9ecef;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    transition: width 0.5s ease;
+    border-radius: 4px;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+    .feedback-analytics {
+        padding: 1.5rem;
+        margin-bottom: 1rem;
+    }
+    
+    .analytics-header {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: flex-start !important;
+    }
+    
+    .time-range-selector {
+        width: 100%;
+    }
+    
+    .time-range-selector .form-select {
+        width: 100%;
+    }
+    
+    .metric-card {
+        padding: 1rem;
+        flex-direction: column;
+        text-align: center;
+        gap: 0.75rem;
+    }
+    
+    .metric-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 1.2rem;
+    }
+    
+    .metric-number {
+        font-size: 2rem;
+    }
+    
+    .analytics-card {
+        padding: 1rem;
+    }
+    
+    .category-item,
+    .role-item,
+    .status-item {
+        padding: 0.5rem;
+    }
+    
+    .category-name,
+    .role-name,
+    .status-name {
+        font-size: 0.8rem;
+    }
+    
+    .category-count,
+    .role-count,
+    .status-count {
+        font-size: 0.8rem;
+    }
+}
+
+/* ===== ANIMATION FOR LOADING ===== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.metric-card,
+.analytics-card {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* ===== HOVER EFFECTS ===== */
+.analytics-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(111, 66, 193, 0.15);
+    transition: all 0.3s ease;
+}
+
+.category-item:hover,
+.role-item:hover,
+.status-item:hover {
+    background: rgba(111, 66, 193, 0.05);
+    transform: translateX(2px);
+    transition: all 0.3s ease;
+}
+
+/* ===== ACCESSIBILITY ===== */
+.time-range-selector .form-select:focus {
+    outline: none;
+}
+
+/* ===== HIGH CONTRAST MODE ===== */
+@media (prefers-contrast: high) {
+    .feedback-analytics {
+        border: 2px solid #000;
+    }
+    
+    .metric-card,
+    .analytics-card {
+        border: 2px solid #000;
+    }
+    
+    .category-item,
+    .role-item,
+    .status-item {
+        border: 1px solid #000;
+    }
+    
+    .progress {
+        border: 1px solid #000;
+    }
+    
+    .progress-bar {
+        background: #000 !important;
+    }
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+    .feedback-analytics {
+        box-shadow: none;
+        border: 1px solid #000;
+    }
+    
+    .metric-card,
+    .analytics-card {
+        box-shadow: none;
+        border: 1px solid #000;
+        break-inside: avoid;
+    }
+    
+    .metric-icon {
+        background: #000 !important;
+    }
+    
+    .progress-bar {
+        background: #000 !important;
+    }
+}

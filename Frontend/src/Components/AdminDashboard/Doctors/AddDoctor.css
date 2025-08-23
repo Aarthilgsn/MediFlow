@@ -1,0 +1,328 @@
+/* ===== MEDIFLOW HMS - ADD DOCTOR STYLES ===== */
+
+/* Google Fonts Import - Consistent with MainPage */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/* Font Awesome Icons */
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css');
+
+/* ===== CSS CUSTOM PROPERTIES - Aligned with MainPage ===== */
+:root {
+    /* Primary Brand Colors */
+    --primary-color: #0F828C;
+    --primary-light: #78B9B5;
+    --primary-dark: #065084;
+    --primary-gradient: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+    
+    /* Secondary Colors */
+    --success-color: #28a745;
+    --info-color: #17a2b8;
+    --warning-color: #ffc107;
+    --danger-color: #dc3545;
+    --secondary-color: #6c757d;
+    
+    /* Neutral Colors */
+    --white: #ffffff;
+    --light: #f8f9fa;
+    --light-gray: #e9ecef;
+    --gray: #6c757d;
+    --dark-gray: #495057;
+    --dark: #343a40;
+    
+    /* Shadows */
+    --shadow-sm: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.08);
+    --shadow-md: 0 0.5rem 1rem rgba(0, 0, 0, 0.12);
+    --shadow-lg: 0 1rem 2rem rgba(0, 0, 0, 0.15);
+    --shadow-xl: 0 2rem 4rem rgba(0, 0, 0, 0.2);
+    
+    /* Border Radius */
+    --border-radius: 0.5rem;
+    --border-radius-lg: 0.75rem;
+    --border-radius-pill: 50rem;
+    
+    /* Transitions */
+    --transition: all 0.3s ease;
+    --transition-fast: all 0.15s ease;
+}
+
+/* ===== GLOBAL STYLES ===== */
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: var(--dark);
+}
+
+/* ===== MAIN CONTAINER STYLES ===== */
+.add-doctor-main-section {
+    padding-top: 120px !important; /* Account for fixed navbar */
+    padding-bottom: 2rem !important;
+}
+
+/* ===== BACKGROUND PATTERN ===== */
+.bg-light {
+    background: linear-gradient(135deg, var(--light) 0%, var(--light-gray) 50%, var(--light) 100%) !important;
+    position: relative;
+}
+
+.bg-light::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        radial-gradient(circle at 20% 50%, rgba(15, 130, 140, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(120, 185, 181, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 40% 80%, rgba(6, 80, 132, 0.05) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+/* ===== HEADER STYLES ===== */
+.add-doctor-header-icon {
+    width: 80px;
+    height: 80px;
+    background: var(--primary-gradient);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    box-shadow: var(--shadow-md);
+    transition: var(--transition);
+}
+
+.add-doctor-header-icon:hover {
+    transform: scale(1.05) rotate(5deg);
+}
+
+.add-doctor-header-icon i {
+    font-size: 2rem;
+    color: var(--white);
+}
+
+.header-divider {
+    width: 60px;
+    height: 4px;
+    background: var(--primary-gradient);
+    border-radius: 2px;
+    margin-top: 1rem;
+}
+
+/* ===== FORM CARD STYLES ===== */
+.add-doctor-card {
+    border-radius: var(--border-radius-lg);
+    transition: var(--transition);
+    background: var(--white);
+    overflow: hidden;
+    position: relative;
+}
+
+.add-doctor-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(15, 130, 140, 0.05), transparent);
+    transition: var(--transition);
+}
+
+.add-doctor-card:hover::before {
+    left: 100%;
+}
+
+.add-doctor-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-xl);
+}
+
+/* ===== FORM STYLES ===== */
+.form-floating {
+    position: relative;
+    margin-bottom: 1rem;
+}
+
+.form-floating > .form-control {
+    height: calc(3.5rem + 2px);
+    line-height: 1.25;
+    border: 2px solid var(--light-gray);
+    border-radius: var(--border-radius);
+    transition: var(--transition);
+    background-color: var(--light);
+    font-size: 1rem;
+    padding: 1rem 0.75rem 0.25rem 0.75rem;
+}
+
+.form-floating > .form-control:focus {
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 0.2rem rgba(120, 185, 181, 0.25);
+    background-color: var(--white);
+    transform: translateY(-2px);
+}
+
+.form-floating > .form-control:not(:placeholder-shown) {
+    padding-top: 1.625rem;
+    padding-bottom: 0.625rem;
+}
+
+.form-floating > .form-control:focus ~ label,
+.form-floating > .form-control:not(:placeholder-shown) ~ label {
+    opacity: 0.65;
+    transform: scale(0.85) translateY(-0.5rem) translateX(0.15rem);
+}
+
+.form-floating > label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    padding: 1rem 0.75rem;
+    pointer-events: none;
+    border: 1px solid transparent;
+    transform-origin: 0 0;
+    transition: var(--transition);
+    color: var(--gray);
+    font-weight: 500;
+}
+
+/* Form Validation Styles */
+.form-control.is-valid {
+    border-color: var(--success-color);
+    background-color: var(--white);
+}
+
+.form-control.is-invalid {
+    border-color: var(--danger-color);
+    background-color: rgba(220, 53, 69, 0.05);
+}
+
+.invalid-feedback {
+    display: block;
+    width: 100%;
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
+    color: var(--danger-color);
+    font-weight: 500;
+}
+
+/* ===== SUBMIT BUTTON STYLES ===== */
+.add-doctor-btn {
+    background: var(--primary-gradient);
+    border: none;
+    font-weight: 600;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+    min-width: 200px;
+    padding: 0.875rem 2rem;
+}
+
+.add-doctor-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: var(--transition);
+}
+
+.add-doctor-btn:hover::before {
+    left: 100%;
+}
+
+.add-doctor-btn:hover {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-color) 100%);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.add-doctor-card {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+/* Tablets */
+@media (max-width: 768px) {
+    .add-doctor-main-section {
+        padding-top: 100px !important;
+    }
+    
+    .add-doctor-header-icon {
+        width: 70px;
+        height: 70px;
+    }
+    
+    .add-doctor-header-icon i {
+        font-size: 1.75rem;
+    }
+    
+    .display-5 {
+        font-size: 2rem;
+    }
+    
+    .add-doctor-card .card-body {
+        padding: 2rem !important;
+    }
+}
+
+/* Mobile Devices */
+@media (max-width: 576px) {
+    .add-doctor-main-section {
+        padding-top: 100px !important;
+    }
+    
+    .add-doctor-header-icon {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .add-doctor-header-icon i {
+        font-size: 1.5rem;
+    }
+    
+    .display-5 {
+        font-size: 1.75rem;
+    }
+    
+    .add-doctor-card .card-body {
+        padding: 1.5rem !important;
+    }
+    
+    .form-floating > .form-control {
+        height: calc(3rem + 2px);
+        font-size: 0.95rem;
+    }
+    
+    .add-doctor-btn {
+        min-width: 180px;
+        padding: 0.75rem 1.5rem;
+        font-size: 0.95rem;
+    }
+}
+
+/* ===== UTILITY CLASSES ===== */
+.text-shadow {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}

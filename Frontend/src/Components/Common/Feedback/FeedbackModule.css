@@ -1,0 +1,431 @@
+/**
+ * MediFlow HMS - Feedback Module Styles
+ * 
+ * Professional styling for feedback module component
+ * Consistent with MediFlow brand colors and design patterns
+ */
+
+/* ===== FEEDBACK MODULE CONTAINER ===== */
+.feedback-module {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+/* ===== HEADER STYLES ===== */
+.feedback-header-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(15, 130, 140, 0.3);
+}
+
+.feedback-header-icon i {
+    font-size: 1.5rem;
+    color: white;
+}
+
+/* ===== NAVIGATION TABS ===== */
+.feedback-tabs {
+    border-bottom: 2px solid #e9ecef;
+    margin-bottom: 2rem;
+}
+
+.feedback-tabs .nav-pills {
+    border-bottom: none;
+}
+
+.feedback-tabs .nav-link {
+    border-radius: 25px;
+    font-weight: 500;
+    padding: 0.75rem 1.5rem;
+    margin-right: 1rem;
+    margin-bottom: 1rem;
+    border: 2px solid;
+    transition: all 0.3s ease;
+}
+
+.feedback-tabs .nav-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* ===== FORM STYLES ===== */
+.feedback-form-card {
+    background: rgba(15, 130, 140, 0.02);
+    border-radius: 12px;
+    padding: 2rem;
+    border: 1px solid rgba(15, 130, 140, 0.1);
+}
+
+.form-section {
+    margin-bottom: 2rem;
+}
+
+.form-label {
+    color: #2c3e50;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+}
+
+/* ===== RATING CONTAINER ===== */
+.rating-container {
+    display: flex;
+    justify-content: center;
+    padding: 2rem;
+    background: white;
+    border-radius: 12px;
+    border: 2px dashed rgba(15, 130, 140, 0.2);
+    margin-bottom: 1rem;
+}
+
+/* ===== CATEGORY GRID ===== */
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.category-option {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    border: 2px solid #e9ecef;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.category-option:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.category-option.selected {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(15, 130, 140, 0.2);
+}
+
+.category-option i {
+    font-size: 1.2rem;
+}
+
+.category-option span {
+    font-weight: 500;
+    color: #2c3e50;
+}
+
+/* ===== TEXTAREA STYLES ===== */
+.feedback-textarea {
+    border-radius: 12px;
+    border: 2px solid;
+    padding: 1rem;
+    font-size: 1rem;
+    line-height: 1.6;
+    resize: vertical;
+    transition: all 0.3s ease;
+}
+
+.feedback-textarea:focus {
+    box-shadow: 0 0 0 0.2rem rgba(15, 130, 140, 0.25);
+    border-color: #0F828C;
+}
+
+.feedback-textarea::placeholder {
+    color: #6c757d;
+    opacity: 0.8;
+}
+
+/* ===== FORM CHECK STYLES ===== */
+.form-check {
+    padding: 1rem;
+    background: rgba(15, 130, 140, 0.05);
+    border-radius: 8px;
+    border-left: 4px solid #0F828C;
+}
+
+.form-check-input:checked {
+    background-color: #0F828C;
+    border-color: #0F828C;
+}
+
+.form-check-label {
+    font-weight: 500;
+    color: #2c3e50;
+}
+
+/* ===== SUBMIT BUTTON ===== */
+.feedback-module .btn {
+    border-radius: 25px;
+    font-weight: 600;
+    padding: 1rem 2rem;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.feedback-module .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.feedback-module .btn:disabled {
+    transform: none;
+    opacity: 0.7;
+}
+
+/* ===== FEEDBACK HISTORY ===== */
+.feedback-history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.feedback-history-item {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(15, 130, 140, 0.1);
+    transition: all 0.3s ease;
+}
+
+.feedback-history-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(15, 130, 140, 0.15);
+}
+
+.feedback-item-header {
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.feedback-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.feedback-category {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 500;
+    color: #2c3e50;
+    font-size: 0.9rem;
+}
+
+.feedback-status .badge {
+    font-size: 0.8rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 15px;
+}
+
+.feedback-comment {
+    color: #2c3e50;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+}
+
+/* ===== ADMIN RESPONSE ===== */
+.admin-response {
+    background: linear-gradient(135deg, rgba(15, 130, 140, 0.05) 0%, rgba(120, 185, 181, 0.02) 100%);
+    border-radius: 8px;
+    padding: 1rem;
+    border-left: 4px solid #0F828C;
+    margin-top: 1rem;
+}
+
+.admin-response-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.5rem;
+    color: #0F828C;
+    font-size: 0.9rem;
+}
+
+.admin-response-text {
+    color: #2c3e50;
+    margin-bottom: 0;
+    font-style: italic;
+    line-height: 1.5;
+}
+
+/* ===== NO FEEDBACK STATE ===== */
+.no-feedback-history {
+    background: white;
+    border-radius: 15px;
+    padding: 3rem 2rem;
+    text-align: center;
+    border: 2px dashed rgba(15, 130, 140, 0.2);
+}
+
+.no-feedback-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, rgba(15, 130, 140, 0.1) 0%, rgba(120, 185, 181, 0.05) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+}
+
+.no-feedback-icon i {
+    font-size: 2.5rem;
+    color: #0F828C;
+    opacity: 0.6;
+}
+
+/* ===== ALERT STYLES ===== */
+.alert {
+    border-radius: 12px;
+    border: none;
+    padding: 1rem 1.5rem;
+}
+
+.alert .fas {
+    margin-right: 0.75rem;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+    .feedback-module {
+        padding: 1.5rem;
+        margin-bottom: 1rem;
+    }
+    
+    .feedback-header-icon {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .feedback-header-icon i {
+        font-size: 1.2rem;
+    }
+    
+    .feedback-form-card {
+        padding: 1.5rem;
+    }
+    
+    .category-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .category-option {
+        padding: 0.75rem 1rem;
+    }
+    
+    .feedback-tabs .nav-link {
+        padding: 0.5rem 1rem;
+        margin-right: 0.5rem;
+        font-size: 0.9rem;
+    }
+    
+    .rating-container {
+        padding: 1.5rem;
+    }
+    
+    .feedback-history-item {
+        padding: 1rem;
+    }
+    
+    .feedback-item-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+    
+    .feedback-meta {
+        width: 100%;
+    }
+    
+    .feedback-status {
+        align-self: flex-start;
+    }
+}
+
+@media (max-width: 480px) {
+    .feedback-module {
+        padding: 1rem;
+    }
+    
+    .feedback-form-card {
+        padding: 1rem;
+    }
+    
+    .category-option {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.5rem;
+        padding: 1rem;
+    }
+    
+    .feedback-tabs .nav-link {
+        width: 100%;
+        margin-right: 0;
+        margin-bottom: 0.5rem;
+    }
+}
+
+/* ===== ANIMATION FOR NEW FEEDBACK ===== */
+@keyframes slideInFromBottom {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.feedback-history-item.new {
+    animation: slideInFromBottom 0.5s ease-out;
+}
+
+/* ===== LOADING STATES ===== */
+.feedback-module .spinner-border {
+    width: 1.2rem;
+    height: 1.2rem;
+}
+
+/* ===== ACCESSIBILITY ===== */
+.category-option:focus {
+    outline: 2px solid #0F828C;
+    outline-offset: 2px;
+}
+
+.feedback-tabs .nav-link:focus {
+    outline: 2px solid #0F828C;
+    outline-offset: 2px;
+}
+
+/* ===== HIGH CONTRAST MODE ===== */
+@media (prefers-contrast: high) {
+    .feedback-module {
+        border: 2px solid #000;
+    }
+    
+    .category-option {
+        border: 2px solid #000;
+    }
+    
+    .category-option.selected {
+        background: #000;
+        color: #fff;
+    }
+    
+    .feedback-textarea {
+        border: 2px solid #000;
+    }
+}

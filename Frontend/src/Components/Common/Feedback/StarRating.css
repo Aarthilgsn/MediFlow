@@ -1,0 +1,356 @@
+/**
+ * MediFlow HMS - Star Rating Styles
+ * 
+ * Professional styling for star rating components
+ * Consistent with MediFlow brand colors and design patterns
+ */
+
+/* ===== MAIN STAR RATING COMPONENT ===== */
+.star-rating {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.stars-container {
+    display: flex;
+    gap: 0.25rem;
+    position: relative;
+}
+
+.star {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.25rem;
+    transition: all 0.2s ease;
+    position: relative;
+    color: #e0e0e0;
+    border-radius: 50%;
+}
+
+.star:hover {
+    transform: scale(1.1);
+}
+
+.star:focus {
+    outline: 2px solid #0F828C;
+    outline-offset: 2px;
+}
+
+.star.filled {
+    color: #ffc107;
+    text-shadow: 0 0 8px rgba(255, 193, 7, 0.5);
+}
+
+.star.half-filled {
+    color: #e0e0e0;
+}
+
+.star .half-star {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #ffc107;
+    text-shadow: 0 0 8px rgba(255, 193, 7, 0.5);
+}
+
+/* ===== SIZE VARIANTS ===== */
+.star-rating-small .star {
+    font-size: 1rem;
+    padding: 0.125rem;
+}
+
+.star-rating-medium .star {
+    font-size: 1.5rem;
+    padding: 0.25rem;
+}
+
+.star-rating-large .star {
+    font-size: 2rem;
+    padding: 0.375rem;
+}
+
+/* ===== INTERACTIVE STATES ===== */
+.star-rating.interactive .star:hover {
+    color: #ffc107;
+    transform: scale(1.2);
+    text-shadow: 0 0 12px rgba(255, 193, 7, 0.7);
+}
+
+.star-rating.readonly .star {
+    cursor: default;
+    pointer-events: none;
+}
+
+/* ===== RATING INFO ===== */
+.rating-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.rating-label {
+    font-weight: 600;
+    color: #2c3e50;
+    font-size: 0.9rem;
+}
+
+.rating-value {
+    font-size: 0.8rem;
+    color: #6c757d;
+}
+
+/* ===== TOOLTIP ===== */
+.rating-tooltip {
+    position: absolute;
+    bottom: -2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #2c3e50;
+    color: white;
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    z-index: 1000;
+    opacity: 0;
+    animation: fadeInTooltip 0.2s ease forwards;
+}
+
+.rating-tooltip::before {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-bottom: 4px solid #2c3e50;
+}
+
+@keyframes fadeInTooltip {
+    to {
+        opacity: 1;
+    }
+}
+
+/* ===== COMPACT STAR RATING ===== */
+.compact-star-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.compact-star {
+    color: #e0e0e0;
+    font-size: 0.9rem;
+}
+
+.compact-star.filled {
+    color: #ffc107;
+}
+
+.compact-star.half-filled {
+    color: #ffc107;
+    position: relative;
+}
+
+.compact-rating-value {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #2c3e50;
+    margin-left: 0.25rem;
+}
+
+/* ===== AVERAGE RATING COMPONENT ===== */
+.average-rating {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(15, 130, 140, 0.1);
+}
+
+.average-rating-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.average-score {
+    display: flex;
+    align-items: baseline;
+    gap: 0.25rem;
+}
+
+.score-number {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #0F828C;
+    line-height: 1;
+}
+
+.score-max {
+    font-size: 1.5rem;
+    color: #6c757d;
+    font-weight: 500;
+}
+
+.average-stars {
+    transform: scale(1.2);
+}
+
+.total-reviews {
+    font-size: 0.9rem;
+    color: #6c757d;
+    text-align: center;
+}
+
+/* ===== RATING BREAKDOWN ===== */
+.rating-breakdown {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.breakdown-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.breakdown-stars {
+    font-size: 0.85rem;
+    color: #2c3e50;
+    font-weight: 500;
+    min-width: 60px;
+}
+
+.breakdown-bar {
+    flex-grow: 1;
+    height: 8px;
+    background: #e9ecef;
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+}
+
+.breakdown-fill {
+    height: 100%;
+    background: linear-gradient(135deg, #ffc107 0%, #fd7e14 100%);
+    border-radius: 4px;
+    transition: width 0.5s ease;
+}
+
+.breakdown-count {
+    font-size: 0.85rem;
+    color: #6c757d;
+    font-weight: 500;
+    min-width: 30px;
+    text-align: right;
+}
+
+/* ===== HOVER EFFECTS ===== */
+.star-rating.interactive .stars-container:hover .star:not(:hover) {
+    opacity: 0.5;
+    transform: scale(0.95);
+}
+
+.star-rating.interactive .stars-container:hover .star:hover ~ .star {
+    opacity: 0.3;
+    transform: scale(0.9);
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+    .star-rating-large .star {
+        font-size: 1.75rem;
+        padding: 0.3rem;
+    }
+    
+    .star-rating-medium .star {
+        font-size: 1.25rem;
+        padding: 0.2rem;
+    }
+    
+    .average-rating {
+        padding: 1rem;
+    }
+    
+    .score-number {
+        font-size: 2.5rem;
+    }
+    
+    .score-max {
+        font-size: 1.25rem;
+    }
+    
+    .breakdown-row {
+        gap: 0.75rem;
+    }
+    
+    .breakdown-stars {
+        min-width: 50px;
+        font-size: 0.8rem;
+    }
+}
+
+/* ===== ACCESSIBILITY ===== */
+@media (prefers-reduced-motion: reduce) {
+    .star,
+    .breakdown-fill {
+        transition: none;
+    }
+    
+    .star:hover {
+        transform: none;
+    }
+    
+    @keyframes fadeInTooltip {
+        to {
+            opacity: 1;
+        }
+    }
+}
+
+/* ===== HIGH CONTRAST MODE ===== */
+@media (prefers-contrast: high) {
+    .star.filled {
+        color: #000;
+        text-shadow: none;
+    }
+    
+    .star {
+        color: #666;
+    }
+    
+    .compact-star.filled {
+        color: #000;
+    }
+    
+    .breakdown-fill {
+        background: #000;
+    }
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+    .star-rating.interactive .star {
+        cursor: default;
+    }
+    
+    .rating-tooltip {
+        display: none;
+    }
+    
+    .star.filled {
+        color: #000 !important;
+        text-shadow: none;
+    }
+}

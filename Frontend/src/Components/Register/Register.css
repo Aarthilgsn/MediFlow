@@ -1,0 +1,481 @@
+﻿/* ===== MEDIFLOW HMS - REGISTER PAGE STYLES ===== */
+
+/* Google Fonts Import - Consistent with MainPage */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/* Font Awesome Icons */
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css');
+
+/* ===== CSS CUSTOM PROPERTIES - Aligned with MainPage ===== */
+:root {
+    /* Primary Brand Colors */
+    --primary-color: #0F828C;
+    --primary-light: #78B9B5;
+    --primary-dark: #065084;
+    --primary-gradient: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+
+    /* Secondary Colors */
+    --success-color: #28a745;
+    --info-color: #17a2b8;
+    --warning-color: #ffc107;
+    --danger-color: #dc3545;
+    --secondary-color: #6c757d;
+
+    /* Neutral Colors */
+    --white: #ffffff;
+    --light: #f8f9fa;
+    --light-gray: #e9ecef;
+    --gray: #6c757d;
+    --dark-gray: #495057;
+    --dark: #343a40;
+
+    /* Shadows */
+    --shadow-sm: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.08);
+    --shadow-md: 0 0.5rem 1rem rgba(0, 0, 0, 0.12);
+    --shadow-lg: 0 1rem 2rem rgba(0, 0, 0, 0.15);
+    --shadow-xl: 0 2rem 4rem rgba(0, 0, 0, 0.2);
+
+    /* Border Radius */
+    --border-radius: 0.5rem;
+    --border-radius-lg: 0.75rem;
+    --border-radius-pill: 50rem;
+
+    /* Transitions */
+    --transition: all 0.3s ease;
+    --transition-fast: all 0.15s ease;
+}
+
+/* ===== GLOBAL STYLES ===== */
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: var(--dark);
+}
+
+/* ===== NAVBAR STYLES - Consistent with MainPage ===== */
+.navbar {
+    background: var(--primary-gradient) !important;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    box-shadow: var(--shadow-lg);
+    transition: var(--transition);
+    padding: 0.75rem 0;
+    z-index: 1030;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.navbar-brand {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--white) !important;
+    text-decoration: none !important;
+    display: flex !important;
+    align-items: center !important;
+    transition: var(--transition);
+}
+
+.navbar-brand:hover {
+    color: var(--white) !important;
+    transform: scale(1.02);
+}
+
+.navbar-doctor-icon {
+    font-size: 2rem !important;
+    color: var(--white) !important;
+    margin-right: 0.75rem !important;
+    transition: var(--transition);
+}
+
+.navbar-brand:hover .navbar-doctor-icon {
+    transform: scale(1.1) rotate(-5deg);
+}
+
+.navbar-brand-text {
+    color: var(--white) !important;
+    font-weight: 700 !important;
+    background: linear-gradient(135deg, var(--white) 0%, #f0f8ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.nav-hover {
+    transition: var(--transition);
+}
+
+.nav-hover:hover {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    transform: translateY(-2px);
+}
+
+/* ===== MAIN CONTAINER STYLES ===== */
+.min-vh-100 {
+    min-height: 100vh !important;
+}
+
+.register-main-section {
+    padding-top: 120px !important; /* Account for fixed navbar */
+    padding-bottom: 2rem !important;
+}
+
+/* ===== REGISTER CARD STYLES ===== */
+.register-card {
+    border-radius: var(--border-radius-lg);
+    transition: var(--transition);
+    background: var(--white);
+    overflow: hidden;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+}
+
+.register-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-xl);
+}
+
+/* ===== MESSAGE ALERT STYLES ===== */
+.alert {
+    border: none;
+    border-radius: var(--border-radius);
+    font-weight: 500;
+    animation: slideInDown 0.3s ease-out;
+}
+
+.alert-success {
+    background-color: rgba(40, 167, 69, 0.1);
+    color: var(--success-color);
+    border-left: 4px solid var(--success-color);
+}
+
+.alert-danger {
+    background-color: rgba(220, 53, 69, 0.1);
+    color: var(--danger-color);
+    border-left: 4px solid var(--danger-color);
+}
+
+@keyframes slideInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Register Icon */
+.register-icon-wrapper {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    box-shadow: var(--shadow-md);
+}
+
+.register-icon {
+    font-size: 2rem;
+    color: var(--white);
+}
+
+/* ===== FORM STYLES ===== */
+.register-form {
+    margin-top: 2rem;
+}
+
+.form-label {
+    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+    color: var(--dark-gray);
+}
+
+.form-label i {
+    width: 20px;
+    text-align: center;
+}
+
+.form-control,
+.form-select {
+    border-radius: var(--border-radius);
+    padding: 0.875rem 1rem;
+    font-size: 1rem;
+    transition: var(--transition);
+    background-color: var(--light);
+    border: 2px solid transparent;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: var(--white);
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 0.2rem rgba(120, 185, 181, 0.25);
+    transform: translateY(-2px);
+}
+
+.form-control::placeholder {
+    color: var(--gray);
+    font-size: 0.95rem;
+}
+
+/* ===== REGISTER BUTTON ===== */
+.register-btn {
+    background: var(--primary-gradient);
+    border: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    padding: 0.875rem 2rem;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.register-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: var(--transition);
+}
+
+.register-btn:hover::before {
+    left: 100%;
+}
+
+.register-btn:hover {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-color) 100%);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+}
+
+.register-btn:focus {
+    box-shadow: 0 0 0 0.2rem rgba(120, 185, 181, 0.5);
+}
+
+/* ===== PASSWORD TOGGLE STYLES ===== */
+.password-toggle-btn {
+    background: none !important;
+    border: none !important;
+    color: var(--gray) !important;
+    transition: var(--transition);
+    cursor: pointer;
+    padding: 0.5rem !important;
+}
+
+.password-toggle-btn:hover {
+    color: var(--primary-color) !important;
+    transform: scale(1.1);
+}
+
+.password-toggle-btn:focus {
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+/* ===== ERROR MESSAGES ===== */
+.text-danger {
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+/* ===== BACKGROUND PATTERN ===== */
+.bg-light {
+    background: linear-gradient(135deg, var(--light) 0%, var(--light-gray) 50%, var(--light) 100%) !important;
+    position: relative;
+}
+
+.bg-light::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image:
+        radial-gradient(circle at 20% 50%, rgba(15, 130, 140, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(120, 185, 181, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 40% 80%, rgba(6, 80, 132, 0.05) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.register-card {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.register-form > div {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.register-form > div:nth-child(1) { animation-delay: 0.1s; }
+.register-form > div:nth-child(2) { animation-delay: 0.2s; }
+.register-form > div:nth-child(3) { animation-delay: 0.3s; }
+.register-form > div:nth-child(4) { animation-delay: 0.4s; }
+.register-form > div:nth-child(5) { animation-delay: 0.5s; }
+.register-form > div:nth-child(6) { animation-delay: 0.6s; }
+.register-form > div:nth-child(7) { animation-delay: 0.7s; }
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+/* Large Tablets and Small Desktops */
+@media (max-width: 992px) {
+    .register-icon-wrapper {
+        width: 70px;
+        height: 70px;
+    }
+
+    .register-icon {
+        font-size: 1.75rem;
+    }
+
+    .display-5 {
+        font-size: 2rem;
+    }
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+    .navbar-brand {
+        font-size: 1.5rem;
+    }
+
+    .navbar-doctor-icon {
+        font-size: 1.75rem !important;
+        margin-right: 0.625rem !important;
+    }
+
+    .navbar-brand-text {
+        font-size: 1.5rem !important;
+    }
+
+    .register-icon-wrapper {
+        width: 60px;
+        height: 60px;
+    }
+
+    .register-icon {
+        font-size: 1.5rem;
+    }
+
+    .display-5 {
+        font-size: 1.75rem;
+    }
+
+    .card-body {
+        padding: 2rem !important;
+    }
+}
+
+/* Mobile Devices */
+@media (max-width: 576px) {
+    .navbar-brand {
+        font-size: 1.25rem;
+    }
+
+    .navbar-doctor-icon {
+        font-size: 1.5rem !important;
+        margin-right: 0.5rem !important;
+    }
+
+    .navbar-brand-text {
+        font-size: 1.25rem !important;
+    }
+
+    .register-main-section {
+        padding-top: 100px !important; /* Reduced padding for mobile */
+    }
+
+    .register-icon-wrapper {
+        width: 50px;
+        height: 50px;
+    }
+
+    .register-icon {
+        font-size: 1.25rem;
+    }
+
+    .display-5 {
+        font-size: 1.5rem;
+    }
+
+    .card-body {
+        padding: 1.5rem !important;
+    }
+
+    .form-control,
+    .form-select {
+        padding: 0.75rem;
+        font-size: 0.95rem;
+    }
+
+    .register-btn {
+        padding: 0.75rem 1.5rem;
+        font-size: 1rem;
+    }
+
+    /* Stack age and gender fields on mobile */
+    .row .col-md-6 {
+        margin-bottom: 1rem;
+    }
+}
+
+/* Extra Small Devices */
+@media (max-width: 375px) {
+    .navbar-brand {
+        font-size: 1.1rem;
+    }
+
+    .display-5 {
+        font-size: 1.25rem;
+    }
+
+    .card-body {
+        padding: 1rem !important;
+    }
+}
+
+/* ===== UTILITY CLASSES ===== */
+.text-shadow {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--light);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-gradient);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-color) 100%);
+}
